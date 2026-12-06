@@ -23,6 +23,18 @@
             <a href="#topics">Topics</a>
             <a href="#progress">Your progress</a>
         </nav>
+        
+        <div class="header-account" id="headerAccount">
+            <a href="account.html" class="header-account-link" id="headerLoginLink">
+                Login / Sign Up
+            </a>
+
+            <div class="header-user" id="headerUser" hidden>
+               <span>Welcome, <strong id="headerUserName"></strong></span>
+               <a href="dashboard.html" class="header-account-link">My Account</a>
+               <button type="button" id="headerLogout">Logout</button>
+            </div> 
+        </div>
 
         <button class="button button-dark header-cta start-trigger" type="button">
             Start a quiz <span>↗</span>
@@ -75,7 +87,7 @@
                     <div class="mini-question">
                         <div class="mini-question-top">
                             <span>JAVASCRIPT</span>
-                            <span>01 <i>/</i> 05</span>
+                            <span>01 <i>/</i> 10</span>
                         </div>
 
                         <h3>Which keyword declares a variable that can be reassigned?</h3>
@@ -109,7 +121,7 @@
         <section class="stats-band">
             <div class="stats-inner">
                 <div class="stat-item"><strong>07</strong><span>Technical topics</span></div>
-                <div class="stat-item"><strong>35</strong><span>Practice questions</span></div>
+                <div class="stat-item"><strong>70</strong><span>Practice questions</span></div>
                 <div class="stat-item"><strong>30<span class="stat-unit">s</span></strong><span>Per question</span></div>
                 <div class="stat-item"><strong>03</strong><span>Recent attempts kept</span></div>
             </div>
@@ -173,49 +185,49 @@
                     <button class="topic-card" data-category="HTML" type="button">
                         <span class="topic-icon topic-html">5</span>
                         <span class="topic-content"><strong>HTML</strong><small>Structure the web</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="CSS" type="button">
                         <span class="topic-icon topic-css">✳</span>
                         <span class="topic-content"><strong>CSS</strong><small>Style and layout</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="JavaScript" type="button">
                         <span class="topic-icon topic-js">JS</span>
                         <span class="topic-content"><strong>JavaScript</strong><small>Logic and interaction</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="C" type="button">
                         <span class="topic-icon topic-c">C</span>
                         <span class="topic-content"><strong>C Programming</strong><small>Core programming</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="Python" type="button">
                         <span class="topic-icon topic-python">Py</span>
                         <span class="topic-content"><strong>Python</strong><small>Readable, practical code</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="DBMS" type="button">
                         <span class="topic-icon topic-db">▤</span>
                         <span class="topic-content"><strong>DBMS</strong><small>Data and relationships</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
 
                     <button class="topic-card" data-category="DSA" type="button">
                         <span class="topic-icon topic-dsa">⌘</span>
                         <span class="topic-content"><strong>Data Structures & Algorithms</strong><small>Problem-solving basics</small></span>
-                        <span class="topic-count">05 Qs</span>
+                        <span class="topic-count">10 Qs</span>
                         <span class="topic-arrow">↗</span>
                     </button>
                 </div>
@@ -259,7 +271,7 @@
                     <div class="preview-score-row">
                         <div>
                             <small>YOUR SCORE</small>
-                            <strong>4<span>/5</span></strong>
+                            <strong>8<span>/10</span></strong>
                             <p>Nice progress. Keep going.</p>
                         </div>
                         <div class="score-ring">
@@ -268,9 +280,9 @@
                     </div>
 
                     <div class="preview-metrics">
-                        <div><span class="metric-dot dot-green"></span><small>Correct</small><strong>04</strong></div>
-                        <div><span class="metric-dot dot-red"></span><small>Incorrect</small><strong>01</strong></div>
-                        <div><span class="metric-dot dot-purple"></span><small>Best score</small><strong>4/5</strong></div>
+                        <div><span class="metric-dot dot-green"></span><small>Correct</small><strong>08</strong></div>
+                        <div><span class="metric-dot dot-red"></span><small>Incorrect</small><strong>02</strong></div>
+                        <div><span class="metric-dot dot-purple"></span><small>Best score</small><strong>8/10</strong></div>
                     </div>
 
                     <div class="preview-progress">
@@ -285,38 +297,40 @@
 
         <section class="section progress-section" id="progress">
             <div class="section-wrap progress-layout">
-                <div>
-                    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PRACTICE HISTORY</div>
-                    <h2>Progress that stays<br><span>on your device.</span></h2>
-                    <p>Best scores and recent attempts are stored in your browser with LocalStorage. No account is required for this version.</p>
 
-                    <button class="button button-dark" id="historyToggle" type="button" aria-expanded="false">
-                        View recent attempts <span>↗</span>
-                    </button>
+               <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        YOUR LEARNING JOURNEY
+                    </div>
 
-                    <p class="privacy-note"><span>◎</span> Local browser storage · No sign-in required</p>
+                    <h2>Track your progress.<br>
+                        <span>Grow your skills.</span>
+                    </h2>
+
+                     <p>
+                        View your overall quiz performance, category-wise scores,
+                        weekly progress and complete attempt history in your
+                        personal TechQuiz dashboard.
+                    </p>
+
+                    <a href="dashboard.html" class="button button-dark">
+                       Open My Dashboard <span>↗</span>
+                    </a>
+
+                    <p class="privacy-note">
+                        <span>◎</span>
+                        Your personal performance · Secure account access
+                    </p>
                 </div>
 
-                <div class="history-panel">
-                    <div class="history-panel-head">
-                        <div><span class="panel-overline">PERSONAL SNAPSHOT</span><h3>Your latest sessions</h3></div>
-                        <span class="history-count" id="historyCount">0 / 3</span>
-                    </div>
-
-                    <div class="history-items" id="historyList">
-                        <div class="history-empty">
-                            <span>↗</span>
-                            <b>Your next attempt starts here.</b>
-                            <small>Complete a quiz to build your recent history.</small>
-                        </div>
-                    </div>
-
-                    <div class="history-panel-footer">
-                        <span>Only the last 3 attempts are kept</span>
-                        <span class="panel-dot"></span>
-                    </div>
+                <div class="history-panel" hidden>
+                    <span id="historyCount">0 / 3</span>
+                    <button id="historyToggle" type="button"></button>
+                    <div id="historyList"></div>
                 </div>
-            </div>
+
+             </div>
         </section>
 
         <section class="final-cta">
@@ -353,9 +367,10 @@
 
             <div class="footer-column">
                 <h3>THE EXPERIENCE</h3>
-                <span>Timed MCQs</span>
-                <span>Instant feedback</span>
-                <span>Browser-based progress</span>
+                <span>Timed technical MCQs</span>
+                <span>Instant answer feedback</span>
+                <span>Email and Google Sign-In</span>
+                <span>Browser-based quiz history</span>
             </div>
 
             <div class="footer-column footer-last">
@@ -366,8 +381,8 @@
         </div>
 
         <div class="section-wrap footer-bottom">
-            <span>© <span id="currentYear"></span> TechQuiz · Academic mini project</span>
-            <span>HTML · CSS · JavaScript</span>
+            <span>© <span id="currentYear"></span> TechQuiz ·  Full-Stack Academic Mini Project</span>
+            <span>HTML5 · CSS3 · JavaScript · Node.js · Express.js · MongoDB Atlas · Mongoose</span>
         </div>
     </footer>
 
@@ -414,7 +429,7 @@
                 <div class="quiz-progress-line"><span id="quizProgressBar"></span></div>
 
                 <div class="quiz-meta">
-                    <span id="questionCounter">QUESTION 01 / 05</span>
+                    <span id="questionCounter">QUESTION 01 / 10</span>
                     <span class="timer-pill" id="timerPill">◷ <b id="timerValue">30</b>s</span>
                 </div>
 
@@ -440,14 +455,14 @@
 
                 <div class="modal-result-score">
                     <span>YOUR SCORE</span>
-                    <strong id="finalScore">0/5</strong>
+                    <strong id="finalScore">0/10</strong>
                     <div class="result-percentage" id="finalPercentage">0% accuracy</div>
                 </div>
 
                 <div class="modal-result-grid">
                     <div><span class="result-indicator good"></span><small>Correct</small><strong id="finalCorrect">0</strong></div>
                     <div><span class="result-indicator bad"></span><small>Incorrect</small><strong id="finalWrong">0</strong></div>
-                    <div><span class="result-indicator purple"></span><small>Best score</small><strong id="finalBest">0/5</strong></div>
+                    <div><span class="result-indicator purple"></span><small>Best score</small><strong id="finalBest">0/10</strong></div>
                 </div>
 
                 <div class="modal-result-actions">

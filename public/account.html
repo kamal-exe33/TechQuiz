@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f7fb">
+    <title>Account | TechQuiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+    [hidden] {
+        display: none !important;
+    }
+
+
+    body {
+        min-height: 100vh;
+        background: #f7f7fb;
+        color: #11172f;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button, input {
+        font: inherit;
+    }
+
+    .auth-header {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        background: #fff;
+        border-bottom: 1px solid #e4e5ef;
+    }
+
+    .auth-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .auth-logo {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #5546e8;
+        color: #fff;
+    }
+
+    .auth-brand span:last-child span {
+        color: #5546e8;
+    }
+
+    .auth-home {
+        color: #697087;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .auth-home:hover {
+        color: #5546e8;
+    }
+
+    .auth-main {
+        min-height: calc(100vh - 76px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+        width: min(1120px, 90%);
+        margin: auto;
+        padding: 55px 0;
+    }
+
+    .auth-intro {
+        max-width: 490px;
+    }
+
+    .auth-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #5546e8;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .auth-eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f4a44c;
+    }
+
+    .auth-intro h1 {
+        margin-top: 24px;
+        font-size: clamp(38px, 5vw, 58px);
+        line-height: 1.08;
+        letter-spacing: -2.5px;
+    }
+
+    .auth-intro h1 span {
+        color: #5546e8;
+    }
+
+    .auth-intro > p {
+        margin-top: 20px;
+        color: #697087;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .auth-benefits {
+        display: grid;
+        gap: 19px;
+        margin-top: 35px;
+    }
+
+    .auth-benefit {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .auth-benefit-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: #eeeaff;
+        color: #5546e8;
+        font-size: 18px;
+    }
+
+    .auth-benefit strong {
+        display: block;
+        font-size: 13px;
+    }
+
+    .auth-benefit small {
+        display: block;
+        margin-top: 4px;
+        color: #697087;
+        font-size: 11px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 455px;
+        justify-self: end;
+        padding: 35px;
+        border: 1px solid #e4e5ef;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 22px 55px rgba(28, 31, 69, .09);
+    }
+
+    .auth-card h2 {
+        font-size: 27px;
+        letter-spacing: -1px;
+    }
+
+    .auth-card > p {
+        margin-top: 9px;
+        color: #697087;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        margin: 27px 0;
+        padding: 5px;
+        border-radius: 10px;
+        background: #f2f1f8;
+    }
+
+    .auth-tab {
+        padding: 11px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: #697087;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .auth-tab.active {
+        background: #fff;
+        color: #5546e8;
+        box-shadow: 0 2px 8px rgba(28,31,69,.08);
+    }
+
+    .auth-form {
+        display: grid;
+        gap: 15px;
+    }
+
+    .auth-field label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .auth-field input {
+        width: 100%;
+        height: 46px;
+        padding: 0 13px;
+        border: 1px solid #e0e1eb;
+        border-radius: 8px;
+        outline: none;
+        background: #fff;
+        color: #11172f;
+        font-size: 12px;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .auth-field input:focus {
+        border-color: #5546e8;
+        box-shadow: 0 0 0 3px rgba(85,70,232,.1);
+    }
+
+    .auth-field input::placeholder {
+        color: #a0a3b2;
+    }
+
+    .auth-submit {
+        height: 47px;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 9px;
+        background: #5546e8;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background .2s, transform .2s;
+    }
+
+    .auth-submit:hover {
+        background: #4333cf;
+        transform: translateY(-2px);
+    }
+
+    .auth-submit:disabled {
+        opacity: .65;
+        cursor: wait;
+        transform: none;
+    }
+
+    .auth-message {
+        display: none;
+        padding: 11px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .auth-message.show {
+        display: block;
+    }
+
+    .auth-message.error {
+        background: #fff0f1;
+        color: #b83243;
+    }
+
+    .auth-message.success {
+        background: #e8f8f0;
+        color: #16744f;
+    }
+
+    .auth-note {
+        margin-top: 22px;
+        padding-top: 17px;
+        border-top: 1px solid #eeeef4;
+        color: #858ba1;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .auth-success {
+        display: none;
+        padding: 24px 0 5px;
+        text-align: center;
+    }
+
+    .auth-success.show {
+        display: block;
+    }
+
+    .auth-success-icon {
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        margin: auto auto 17px;
+        border-radius: 50%;
+        background: #e3f8ed;
+        color: #16865f;
+        font-size: 27px;
+    }
+
+    .auth-success h3 {
+        font-size: 22px;
+    }
+
+    .auth-success p {
+        margin-top: 10px;
+        color: #697087;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .auth-continue {
+        display: block;
+        margin-top: 22px;
+        padding: 14px;
+        border-radius: 9px;
+        background: #5546e8;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .auth-footer {
+        padding: 19px;
+        border-top: 1px solid #e4e5ef;
+        color: #858ba1;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    @media (max-width: 850px) {
+        .auth-main {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 520px;
+            padding: 45px 0;
+        }
+
+        .auth-intro {
+            text-align: center;
+            margin: auto;
+        }
+
+        .auth-benefits {
+            max-width: 350px;
+            margin: 30px auto 0;
+            text-align: left;
+        }
+
+        .auth-card {
+            justify-self: center;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .auth-header {
+            height: 66px;
+            padding: 0 5%;
+        }
+
+        .auth-main {
+            width: 90%;
+            padding: 35px 0;
+        }
+
+        .auth-intro h1 {
+            font-size: 39px;
+        }
+
+        .auth-card {
+            padding: 25px 19px;
+            border-radius: 15px;
+        }
+    }
+
+        .password-wrap {
+        position: relative;
+        }
+
+        .password-wrap input {
+         padding-right: 65px;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #5546e8;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+}
+    .google-auth-section {
+    width: 100%;
+    margin: 22px 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+    #googleSignInButton {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #7b8195;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+   .auth-divider::before,
+   .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e7e8f0;
+}
+.auth-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -4px;
+}
+
+.auth-options a {
+    color: #5546e8;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-options a:hover {
+    color: #4333cf;
+    text-decoration: underline;
+}
+</style>
+
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+
+<body>
+    <header class="auth-header">
+        <a href="index.html" class="auth-brand">
+            <span class="auth-logo">TQ</span>
+            <span>Tech<span>Quiz</span></span>
+        </a>
+        <a href="index.html" class="auth-home">← Back to home</a>
+    </header>
+
+<main class="auth-main">
+    <section class="auth-intro">
+        <div class="auth-eyebrow"><i></i> YOUR LEARNING JOURNEY STARTS HERE</div>
+        <h1>Learn more.<br>Practice better.<br><span>Grow faster.</span></h1>
+        <p>Sign in to your TechQuiz account securely. Your quiz attempts and scores are saved separately in this browser.</p>
+
+        <div class="auth-benefits">
+            <div class="auth-benefit">
+                <span class="auth-benefit-icon">⌘</span>
+                <div><strong>Focused technical practice</strong><small>Explore seven technical learning categories.</small></div>
+            </div>
+            <div class="auth-benefit">
+                <span class="auth-benefit-icon">↗</span>
+                <div><strong>Track your performance</strong><small>Review recent quiz attempts saved in this browser.</small></div>
+            </div>
+            <div class="auth-benefit">
+                <span class="auth-benefit-icon">✓</span>
+                <div><strong>Secure account access</strong><small>Use email and password or continue with Google.</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <h2 id="formTitle">Welcome back.</h2>
+        <p id="formDescription">Enter your details to access your account.</p>
+
+        <div class="auth-tabs" id="authTabs">
+            <button class="auth-tab active" id="loginTab" type="button">Login</button>
+            <button class="auth-tab" id="signupTab" type="button">Create account</button>
+        </div>
+
+        <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+        <div class="google-auth-section">
+            <div id="googleSignInButton"></div>
+            <div class="auth-divider">
+                <span>OR CONTINUE WITH EMAIL</span>
+            </div>
+        </div>
+        <form class="auth-form" id="loginForm">
+             <div class="auth-field">
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+        <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+                <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" data-password-toggle="loginPassword">Show</button>
+            </div>
+        </div>
+        <div class="auth-options">
+            <a href="#" id="forgotPasswordLink">Forgot password?</a>
+        </div>
+               <button class="auth-submit" type="submit">Sign in to your account →</button>
+        </form>
+
+        <form class="auth-form" id="signupForm" hidden>
+            <div class="auth-field">
+                <label for="signupName">Full name</label>
+                <input id="signupName" name="name" type="text" placeholder="Enter your name" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="auth-field">
+                <label for="signupEmail">Email address</label>
+                <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+        <div class="auth-field">
+                <label for="signupPassword">Create password</label>
+                <div class="password-wrap">
+                    <input id="signupPassword" name="password" type="password" placeholder="At least 8 characters" minlength="8" maxlength="72" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" data-password-toggle="signupPassword">Show</button>
+                </div>
+        </div>
+            <div class="auth-field">
+                <label for="signupConfirmPassword">Confirm password</label>
+                <div class="password-wrap">
+                    <input id="signupConfirmPassword" type="password" placeholder="Re-enter your password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" data-password-toggle="signupConfirmPassword">Show</button>
+                </div>
+            </div>
+            <button class="auth-submit" type="submit">Create your account →</button>
+        </form>
+
+        <div class="auth-success" id="authSuccess">
+            <div class="auth-success-icon">✓</div>
+            <h3 id="successTitle">You're signed in!</h3>
+            <p id="successDescription">Your TechQuiz account is ready.</p>
+            <a href="index.html" class="auth-continue">Continue to TechQuiz →</a>
+        </div>
+
+        <div class="auth-note" id="authNote">Your TechQuiz password is securely hashed before storage. Google passwords are handled only by Google.</div>
+    </section>
+</main>
+
+<footer class="auth-footer">© <span id="currentYear"></span> TechQuiz · Practice with purpose.</footer>
+
+<script>
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const formTitle = document.getElementById("formTitle");
+    const formDescription = document.getElementById("formDescription");
+    const authMessage = document.getElementById("authMessage");
+    const authSuccess = document.getElementById("authSuccess");
+    const authTabs = document.getElementById("authTabs");
+    const authNote = document.getElementById("authNote");
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    function showMessage(message, type) {
+        authMessage.textContent = message;
+        authMessage.className = `auth-message show ${type}`;
+    }
+
+    function switchForm(mode) {
+        const isLogin = mode === "login";
+
+        loginForm.hidden = !isLogin;
+        signupForm.hidden = isLogin;
+        loginTab.classList.toggle("active", isLogin);
+        signupTab.classList.toggle("active", !isLogin);
+        formTitle.textContent = isLogin ? "Welcome back." : "Create your account.";
+        formDescription.textContent = isLogin
+        ? "Enter your details to access your account."
+        : "Create an account for secure email sign-in. Quiz history stays in this browser.";
+        authMessage.className = "auth-message";
+        authMessage.textContent = "";
+    }
+
+    loginTab.addEventListener("click", () => switchForm("login"));
+    signupTab.addEventListener("click", () => switchForm("signup"));
+
+    async function submitAuth(form, endpoint) {
+        if (endpoint === "signup") {
+            const password = form.querySelector("#signupPassword").value;
+            const confirmPassword = form.querySelector("#signupConfirmPassword").value;
+
+            if (password !== confirmPassword) {
+               showMessage("Passwords do not match.", "error");
+               return;
+            }
+        }
+        const button = form.querySelector("button[type='submit']");
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Please wait...";
+        authMessage.className = "auth-message";
+
+        const data = Object.fromEntries(new FormData(form));
+
+        try {
+            const response = await fetch(`/api/auth/${endpoint}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Something went wrong.");
+            }
+
+            loginForm.hidden = true;
+            document.querySelector(".google-auth-section").hidden = true;
+            signupForm.hidden = true;
+            authTabs.hidden = true;
+            authNote.hidden = true;
+            authMessage.className = "auth-message";
+            authSuccess.classList.add("show");
+
+            document.getElementById("successTitle").textContent =
+                endpoint === "signup" ? "Account created!" : "You're signed in!";
+
+            document.getElementById("successDescription").textContent =
+                `Welcome to TechQuiz${result.user?.name ? ", " + result.user.name : ""}. Your account is ready.`;
+
+            formTitle.textContent = "Success!";
+            formDescription.textContent = "Your authentication was completed successfully.";
+        } catch (error) {
+            showMessage(error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    }
+    async function handleGoogleCredential(response) {
+    const googleSection = document.querySelector(".google-auth-section");
+
+    try {
+        if (!response?.credential) {
+            throw new Error("Google did not return a valid credential.");
+        }
+
+        const apiResponse = await fetch("/api/auth/google", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                credential: response.credential
+            })
+        });
+
+        const result = await apiResponse.json();
+
+        if (!apiResponse.ok) {
+            throw new Error(result.message || "Google sign-in failed.");
+        }
+
+        loginForm.hidden = true;
+        signupForm.hidden = true;
+        authTabs.hidden = true;
+        authNote.hidden = true;
+        googleSection.hidden = true;
+
+        authMessage.className = "auth-message";
+        authSuccess.classList.add("show");
+
+        document.getElementById("successTitle").textContent = "You're signed in!";
+
+        document.getElementById("successDescription").textContent =
+            `Welcome to TechQuiz${result.user?.name ? ", " + result.user.name : ""}. Your account is ready.`;
+
+        formTitle.textContent = "Success!";
+        formDescription.textContent = "Your Google authentication was completed successfully.";
+
+    } catch (error) {
+        showMessage(error.message, "error");
+        console.error("Google sign-in error:", error);
+    }
+}
+
+async function initializeGoogleSignIn() {
+    const buttonContainer = document.getElementById("googleSignInButton");
+
+    try {
+        const configResponse = await fetch("/api/auth/google/config");
+        const config = await configResponse.json();
+
+        if (!configResponse.ok || !config.clientId) {
+            throw new Error("Google Sign-In configuration is unavailable.");
+        }
+
+        if (!window.google?.accounts?.id) {
+            throw new Error("Google Sign-In library could not load. Please refresh.");
+        }
+
+        window.google.accounts.id.initialize({
+            client_id: config.clientId,
+            callback: handleGoogleCredential,
+            auto_select: false
+        });
+
+        const buttonWidth = Math.floor(
+            buttonContainer.getBoundingClientRect().width
+        );
+
+        window.google.accounts.id.renderButton(buttonContainer, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: "continue_with",
+            shape: "rectangular",
+            logo_alignment: "left",
+            width: buttonWidth
+        });
+
+    } catch (error) {
+        console.error("Google initialization error:", error);
+        showMessage("Google Sign-In is unavailable right now. Please use email login.", "error");
+    }
+}
+
+if (document.readyState === "complete") {
+    initializeGoogleSignIn();
+} else {
+    window.addEventListener("load", initializeGoogleSignIn, { once: true });
+}
+    loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+        submitAuth(loginForm, "login");
+    });
+
+    signupForm.addEventListener("submit", event => {
+        event.preventDefault();
+        submitAuth(signupForm, "signup");
+    });
+    const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+
+if (forgotPasswordLink) {
+    forgotPasswordLink.addEventListener("click", async event => {
+        event.preventDefault();
+
+        const emailInput = document.getElementById("loginEmail");
+        const email = emailInput?.value.trim().toLowerCase();
+
+        if (!email) {
+            showMessage("Please enter your email address first.", "error");
+            emailInput?.focus();
+            return;
+        }
+
+        const originalText = forgotPasswordLink.textContent;
+
+        forgotPasswordLink.textContent = "Sending...";
+        forgotPasswordLink.style.pointerEvents = "none";
+
+        try {
+            const response = await fetch("/api/auth/forgot-password", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({ email })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to send reset email.");
+            }
+
+            showMessage(result.message, "success");
+
+        } catch (error) {
+            showMessage(error.message, "error");
+
+        } finally {
+            forgotPasswordLink.textContent = originalText;
+            forgotPasswordLink.style.pointerEvents = "";
+        }
+    });
+}
+    document.querySelectorAll("[data-password-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+
+        if (!input) return;
+
+        const isVisible = input.type === "text";
+        input.type = isVisible ? "password" : "text";
+        button.textContent = isVisible ? "Show" : "Hide";
+    });
+});
+</script>
+
+</body>
+</html>

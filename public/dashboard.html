@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | TechQuiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <a href="index.html" class="dashboard-logo">
+            <span>TQ</span>
+            <strong>TechQuiz</strong>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#topics">Topics</a>
+            <a href="dashboard.html" class="active">My Account</a>
+            <button id="logoutButton" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="dashboard-label">PERSONAL DASHBOARD</span>
+                <h1>Welcome, <span id="userName">Student</span>!</h1>
+                <p>Track your learning journey and overall quiz performance.</p>
+            </div>
+            <div class="profile-avatar" id="profileAvatar">S</div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Account Details</h2>
+
+            <div class="profile-details">
+                <div>
+                    <span>Full Name</span>
+                    <strong id="profileName">Loading...</strong>
+                </div>
+                <div>
+                    <span>Email Address</span>
+                    <strong id="profileEmail">Loading...</strong>
+                </div>
+                <div>
+                    <span>Account Status</span>
+                    <strong>Active</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="performance-section">
+            <h2>Overall Performance</h2>
+
+            <div class="dashboard-stats">
+                <div class="dashboard-stat-card">
+                    <span>Total Attempts</span>
+                    <strong id="totalAttempts">0</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Average Score</span>
+                    <strong id="averagePercentage">0%</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Correct Answers</span>
+                    <strong id="totalCorrect">0</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Total Questions</span>
+                    <strong id="totalQuestions">0</strong>
+                </div>
+
+                <div class="dashboard-stat-card">
+                    <span>Best Score</span>
+                    <strong id="bestScore">--</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2>Category-wise Performance</h2>
+            <div id="categoryPerformance" class="category-grid">
+                <p>Loading category performance...</p>
+            </div>
+        </section>
+
+        <section class="weekly-section">
+            <h2>Weekly Progress</h2>
+            <div id="weeklyProgress" class="weekly-chart">
+                <p>Loading weekly progress...</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>Recent Quiz Attempts</h2>
+
+            <div class="history-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentAttempts">
+                        <tr>
+                            <td colspan="4">Loading quiz history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="dashboardMessage" class="dashboard-message"></p>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
