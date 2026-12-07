@@ -1,5 +1,4 @@
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -9,13 +8,6 @@ const User = require("../models/User");
 
 const router = express.Router();
 const googleClient = new OAuth2Client();
-const mailTransporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_APP_PASSWORD
-    }
-});
 
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -134,8 +126,8 @@ router.post("/forgot-password", authLimiter, async (req, res) => {
         });
     }
 
-    if (!process.env.MAIL_USER ||
-        !process.env.MAIL_APP_PASSWORD ||
+    if (!process.env.RESEND_API_KEY ||
+        !process.env.RESEND_FROM_EMAIL ||
         !process.env.APP_BASE_URL) {
         return res.status(503).json({
             message: "Password reset email service is not configured."
@@ -167,21 +159,36 @@ router.post("/forgot-password", authLimiter, async (req, res) => {
         const baseUrl = process.env.APP_BASE_URL.replace(/\/+$/, "");
         const resetUrl =
             `${baseUrl}/reset-password.html?token=${encodeURIComponent(resetToken)}`;
-
         try {
-            await mailTransporter.sendMail({
-                from: `"TechQuiz" <${process.env.MAIL_USER}>`,
-                to: user.email,
-                subject: "Reset your TechQuiz password",
-                text: `Use this link to reset your TechQuiz password: ${resetUrl}. This link expires in 15 minutes.`,
-                html: `
-                    <h2>Reset your TechQuiz password</h2>
-                    <p>We received a request to reset your password.</p>
-                    <p><a href="${resetUrl}">Reset Password</a></p>
-                    <p>This link expires in 15 minutes.</p>
-                    <p>If you did not request this, you can ignore this email.</p>
-                `
+            const emailResponse = await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    from: `TechQuiz <${process.env.RESEND_FROM_EMAIL}>`,
+                    to: [user.email],
+                    subject: "Reset your TechQuiz password",
+                    text: `Use this link to reset your TechQuiz password: ${resetUrl}. This link expires in 15 minutes.`,
+                    html: `
+                        <h2>Reset your TechQuiz password</h2>
+                        <p>We received a request to reset your password.</p>
+                        <p><a href="${resetUrl}">Reset Password</a></p>
+                        <p>This link expires in 15 minutes.</p>
+                        <p>If you did not request this, you can ignore this email.</p>
+                     `
+                })
             });
+
+        const emailResult = await emailResponse.json();
+
+        if (!emailResponse.ok) {
+            throw new Error(emailResult.message || "Resend email delivery failed.");
+        }
+
+
+        
         } catch (mailError) {
             user.passwordResetTokenHash = null;
             user.passwordResetExpires = null;
